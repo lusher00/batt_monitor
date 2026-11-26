@@ -25,7 +25,7 @@ BONE_DIR  ?= ~/batt_monitor
 BONE      := $(BONE_USER)@$(BONE_HOST)
 
 RSYNC_EXCLUDES = --exclude '.git' --exclude '.vscode' --exclude '$(TARGET)' \
-                 --exclude '*.o' --exclude 'tests/test_policy' --exclude '.DS_Store'
+                 --exclude '*.o' --exclude 'tests/test_policy' --exclude 'tests/test_speak' --exclude '.DS_Store'
 
 $(TARGET): batt_monitor.c
 	$(CC) $(CFLAGS) -o $@ $< $(LIBS)
@@ -52,6 +52,8 @@ uninstall:
 test:
 	$(CC) $(CFLAGS) -o tests/test_policy tests/test_policy.c
 	./tests/test_policy
+	$(CC) $(CFLAGS) -o tests/test_speak tests/test_speak.c
+	./tests/test_speak
 
 # ── remote (invoked from the Mac) ────────────────────────────────────
 sync:

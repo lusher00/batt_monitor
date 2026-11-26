@@ -1,0 +1,15 @@
+{
+  "files.associations": {
+    "*.service": "ini",
+    "Makefile": "makefile"
+  },
+  "files.exclude": {
+    "batt_monitor": true,
+    "**/.DS_Store": true
+  },
+  "[makefile]": {
+    "editor.insertSpaces": false,
+    "editor.detectIndentation": false
+  },
+  "C_Cpp.default.cStandard": "c11"
+}

@@ -1,0 +1,4 @@
+tests/test_policy
+*.o
+.DS_Store
+tests/test_speak

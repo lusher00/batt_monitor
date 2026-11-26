@@ -1,11 +1,14 @@
 [Unit]
 Description=Battery voltage monitor (continuous watch)
-After=local-fs.target
+After=local-fs.target robot-link-boned.service
 Wants=local-fs.target
+# Ordering only, deliberately not a Requires: the spoken alarm is a nicety and
+# the shutdown is not. This monitor must come up and watch the pack whether or
+# not robot-link ever starts.
 
 [Service]
 Type=simple
-Environment="BATT_MONITOR_ARGS=--watch --shutdown --interval 10 --confirm-samples 3 --trend-hours 2 --trend-drop 0.30 --shutdown-grace 15"
+Environment="BATT_MONITOR_ARGS=--watch --shutdown --speak --interval 10 --confirm-samples 3 --trend-hours 2 --trend-drop 0.30 --shutdown-grace 15"
 EnvironmentFile=-/etc/default/batt_monitor
 ExecStart=/usr/local/bin/batt_monitor $BATT_MONITOR_ARGS
 Restart=on-failure
